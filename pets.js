@@ -25,7 +25,7 @@ const phoneFix=v=>v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).rep
 const logout=()=>{set('pc-me','');set('pc-pet','');set('pc-share','');start()};
 function start(){if(me())return home();
  const ph=input('رقم الموبايل (01XXXXXXXXX)'),n=input('اسمك');ph.type='tel';
- const code=input('اكتب الرمز (4 أرقام)');code.inputMode='numeric';code.maxLength=4;code.autocomplete='one-time-code';
+ const code=input('اكتب الرمز (6 أرقام)');code.inputMode='numeric';code.maxLength=6;code.autocomplete='one-time-code';
  const info=$('b'),one=card(),two=card();two.hidden=true;let phone='';
  const send=async()=>{phone=phoneFix(ph.value);if(!/^01[0125]\d{8}$/.test(phone)||n.value.trim().length<2)return alert('اكتب رقم موبايل صحيح واسمك');
   let ok=false;try{ok=(await f('https://n8n.srv2239911.hstgr.cloud/webhook/petcare-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone})})).ok}catch{}
@@ -219,11 +219,3 @@ window.pcAdmin=(code,token)=>panel('📸 رحلة العلاج',async body=>{con
 (()=>{let app=matchMedia('(display-mode: standalone),(display-mode: fullscreen),(display-mode: minimal-ui)').matches&&!document.fullscreenElement||navigator.standalone===true||document.referrer.startsWith('android-app://');
 try{if(app)sessionStorage.setItem('pc-app','1');else app=sessionStorage.getItem('pc-app')==='1'}catch{}
 if(app)document.head.append(Object.assign(document.createElement('style'),{textContent:'.al-dl,.al-dl-float,a[download="PetCare.apk"]{display:none!important}'}))})();
-
-
-// إخفاء زراير التحميل بعد ما التطبيق ينزل
-(()=>{const hide=()=>{try{localStorage.setItem('pc-installed','1')}catch{}
-document.head.append(Object.assign(document.createElement('style'),{textContent:'.al-dl,.al-dl-float,a[download="PetCare.apk"]{display:none!important}'}))};
-let saved=false;try{saved=localStorage.getItem('pc-installed')==='1'}catch{}
-if(saved||matchMedia('(display-mode: standalone),(display-mode: minimal-ui)').matches||navigator.standalone===true||document.referrer.startsWith('android-app://'))hide();
-addEventListener('click',e=>{if(e.target.closest?.('a[download="PetCare.apk"]'))setTimeout(hide,500)},true)})();
