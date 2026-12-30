@@ -2,6 +2,8 @@
 window.PC={
   url:'https://difuywqqpvlquahqmeka.supabase.co',
   key:'sb_publishable_gWqY-aXNAmGNlGi8NpZYLg_H39-KQvX',
+  clinic:'',  // اسم العيادة
+  map:'',  // لينك لوكيشن العيادة
   phone:'',
   whatsapp:''  // رقم واتساب العيادة بالصيغة 201XXXXXXXXX
 };

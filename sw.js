@@ -1,4 +1,4 @@
-const V="petcare-v9",IMG="petcare-img-v1",SHELL=["./","manifest.json","icon-192.png","icon-512.png","apple-touch-icon.png"];
+const V="petcare-v24",IMG="petcare-img-v1",SHELL=["./","manifest.json","icon-192.png","icon-512.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!==IMG).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
@@ -13,8 +13,8 @@ self.addEventListener("fetch",e=>{
     return;
   }
   // never touch n8n/webhook calls or anything else cross-origin
-  if(u.origin!==location.origin)return;
-  if(/(config\.js|extra\.js|ds\.js)$/.test(u.pathname))return;
+  if(u.origin!==location.origin||u.pathname.endsWith(".apk")||u.pathname.endsWith(".mp4"))return;
+  if(/(config\.js|extra\.js|pets\.js|ds\.js)$/.test(u.pathname))return;
   if(r.mode==="navigate"){
     e.respondWith(fetch(r).then(x=>{const c=x.clone();caches.open(V).then(h=>h.put("./",c));return x}).catch(()=>caches.match("./")));
     return;
