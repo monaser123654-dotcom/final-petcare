@@ -219,3 +219,11 @@ window.pcAdmin=(code,token)=>panel('📸 رحلة العلاج',async body=>{con
 (()=>{let app=matchMedia('(display-mode: standalone),(display-mode: fullscreen),(display-mode: minimal-ui)').matches&&!document.fullscreenElement||navigator.standalone===true||document.referrer.startsWith('android-app://');
 try{if(app)sessionStorage.setItem('pc-app','1');else app=sessionStorage.getItem('pc-app')==='1'}catch{}
 if(app)document.head.append(Object.assign(document.createElement('style'),{textContent:'.al-dl,.al-dl-float,a[download="PetCare.apk"]{display:none!important}'}))})();
+
+
+// إخفاء زراير التحميل بعد ما التطبيق ينزل
+(()=>{const hide=()=>{try{localStorage.setItem('pc-installed','1')}catch{}
+document.head.append(Object.assign(document.createElement('style'),{textContent:'.al-dl,.al-dl-float,a[download="PetCare.apk"]{display:none!important}'}))};
+let saved=false;try{saved=localStorage.getItem('pc-installed')==='1'}catch{}
+if(saved||matchMedia('(display-mode: standalone),(display-mode: minimal-ui)').matches||navigator.standalone===true||document.referrer.startsWith('android-app://'))hide();
+addEventListener('click',e=>{if(e.target.closest?.('a[download="PetCare.apk"]'))setTimeout(hide,500)},true)})();
